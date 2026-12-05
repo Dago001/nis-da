@@ -1,0 +1,552 @@
+{{!
+    @template theme_nisda/frontpage
+
+    Nigeria Immigration Service Digital Academy (NIS-DA)
+    Modern Institutional Landing Page (Distinction-inspired UI with 100% NIS-DA content & Moodle data).
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper" class="nis-site-wrapper">
+    {{{ output.standard_top_of_body_html }}}
+
+    <!-- STICKY 3-ZONE WHITE NAVBAR -->
+    <header class="nd-navbar" id="nis-top">
+        <div class="nd-container nd-navbar-inner">
+            <a class="nd-brand" href="{{{ homeurl }}}" aria-label="NIS Digital Academy Home">
+                <img src="{{{ logourl }}}" alt="Nigeria Immigration Service Crest" class="nd-brand-logo">
+                <span class="nd-brand-text">
+                    <strong>Nigeria Immigration Service</strong>
+                    <small>DIGITAL ACADEMY PLATFORM</small>
+                </span>
+            </a>
+
+            <nav class="nd-nav-links" id="nis-primary-nav" aria-label="Primary navigation">
+                <a class="is-active" href="{{{ homeurl }}}">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="#live-classes">Live Classes</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="{{{ calendarurl }}}">Calendar</a>
+                <a href="#support">Support</a>
+
+                <div class="nd-mobile-actions">
+                    {{#isloggedin}}
+                        <a class="nd-btn nd-btn-outline" href="{{{ dashboardurl }}}">My Dashboard</a>
+                        <a class="nd-btn nd-btn-solid" href="{{{ logouturl }}}">Log Out</a>
+                    {{/isloggedin}}
+                    {{^isloggedin}}
+                        <a class="nd-btn nd-btn-outline" href="{{{ loginurl }}}">Officer Login</a>
+                        <a class="nd-btn nd-btn-solid" href="{{{ enterurl }}}">Enter Academy</a>
+                    {{/isloggedin}}
+                </div>
+            </nav>
+
+            <div class="nd-nav-actions">
+                {{#isloggedin}}
+                    <a class="nd-btn nd-btn-outline" href="{{{ dashboardurl }}}">My Dashboard</a>
+                    {{#isadmin}}
+                        <a class="nd-btn nd-btn-solid" href="{{{ adminurl }}}">Admin</a>
+                    {{/isadmin}}
+                    {{^isadmin}}
+                        <a class="nd-btn nd-btn-solid" href="{{{ logouturl }}}">Log Out</a>
+                    {{/isadmin}}
+                {{/isloggedin}}
+                {{^isloggedin}}
+                    <a class="nd-btn nd-btn-outline" href="{{{ loginurl }}}">Login</a>
+                    <a class="nd-btn nd-btn-solid" href="{{{ enterurl }}}">Enter Academy</a>
+                {{/isloggedin}}
+            </div>
+
+            <button class="nd-menu-toggle nis-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nis-primary-nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <span id="maincontent"></span>
+    <main id="nis-main-content" class="nis-main-content">
+
+        <!-- FULL-BLEED CENTERED HERO WITH NIS PHOTOGRAPHIC SLIDESHOW -->
+        <section class="nd-hero nis-hero" aria-label="NIS Digital Academy Hero">
+            <div class="nd-hero-slides" aria-hidden="true">
+                {{#heroslides}}
+                    <div class="nd-hero-slide nis-hero-slide {{#active}}is-active{{/active}}"
+                         data-slide-index="{{index}}"
+                         data-caption="{{caption}}">
+                        <img src="{{{ url }}}"
+                             alt="{{alt}}"
+                             class="nd-hero-img nis-hero-img"
+                             {{^active}}loading="lazy"{{/active}}>
+                    </div>
+                {{/heroslides}}
+            </div>
+            <div class="nd-hero-tint" aria-hidden="true"></div>
+            <div class="nd-hero-pattern" aria-hidden="true"></div>
+            <div class="nd-hero-bottom-fade" aria-hidden="true"></div>
+
+            <div class="nd-container nd-hero-content">
+                <h1 class="nd-hero-title">
+                    Excellence in Service Begins with <span class="nd-accent">Continuous Learning</span>
+                </h1>
+                <p class="nd-hero-lead">
+                    A dedicated learning environment for Nigeria Immigration Service personnel to access
+                    professional training, develop their capabilities and prepare for the demands of modern
+                    immigration service.
+                </p>
+                <div class="nd-hero-ctas">
+                    <a class="nd-hero-btn-white" href="{{{ coursesurl }}}">
+                        Explore Courses <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a class="nd-hero-btn-glass" href="{{{ enterurl }}}">
+                        {{#isloggedin}}Go to My Dashboard{{/isloggedin}}
+                        {{^isloggedin}}Enter the Academy{{/isloggedin}}
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST STRIP + INSTITUTIONAL OVERVIEW & LIVE MOODLE STATS -->
+        <section class="nd-section nd-bg-white nd-pattern-light" id="about-academy">
+            <div class="nd-container">
+                <div class="nd-trust-strip">
+                    <div class="nd-trust-item">
+                        <span class="nd-trust-icon" aria-hidden="true">&#128274;</span>
+                        <span>Secure Officer Login</span>
+                    </div>
+                    <div class="nd-trust-item">
+                        <span class="nd-trust-icon" aria-hidden="true">&#128218;</span>
+                        <span>Rank-Based Training</span>
+                    </div>
+                    <div class="nd-trust-item">
+                        <span class="nd-trust-icon" aria-hidden="true">&#128241;</span>
+                        <span>Mobile &amp; Command Ready</span>
+                    </div>
+                </div>
+
+                <div class="nd-section-header">
+                    <h2 class="nd-h2">Driving Service Excellence through <span class="nd-text-primary">Digital Learning</span></h2>
+                    <p class="nd-subtitle">
+                        The Nigeria Immigration Service Digital Academy (NIS-DA) is the Service&rsquo;s central
+                        platform for continuous professional development across Headquarters, Zones, Commands,
+                        and Border Formations.
+                    </p>
+                </div>
+
+                {{#hasstats}}
+                <div class="nd-stats-grid">
+                    {{#stats}}
+                        <div class="nd-stat-card">
+                            <div class="nd-stat-num">{{value}}</div>
+                            <div class="nd-stat-label">{{label}}</div>
+                            <div class="nd-stat-note">{{note}}</div>
+                        </div>
+                    {{/stats}}
+                </div>
+                {{/hasstats}}
+
+                <div class="nd-update-pill-wrap">
+                    <div class="nd-update-pill">
+                        <span class="nd-update-tag">ACADEMY NOTICE</span>
+                        {{#latestannouncement}}
+                            <span class="nd-update-text">{{title}} ({{date}})</span>
+                            <a href="{{{ url }}}" class="nd-update-link">Read Notice &rarr;</a>
+                        {{/latestannouncement}}
+                        {{^latestannouncement}}
+                            <span class="nd-update-text">All authorised officers can now access rank-assigned courses &amp; examinations online.</span>
+                            <a href="{{{ coursesurl }}}" class="nd-update-link">Explore Library &rarr;</a>
+                        {{/latestannouncement}}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES & LEARNING RESOURCES (DEEP NIS GREEN BAND WITH + PATTERN) -->
+        <section class="nd-section nd-bg-brand nd-pattern-dark" id="learning-resources">
+            <div class="nd-container">
+                <div class="nd-section-header nd-header-light">
+                    <h2 class="nd-h2 nd-h2-light">A Complete Digital Learning Ecosystem</h2>
+                    <p class="nd-subtitle nd-subtitle-light">
+                        Purpose-built on Moodle to support Nigeria Immigration Service training standards,
+                        empowering officers and instructors with structured, accountable learning tools.
+                    </p>
+                </div>
+
+                <div class="nd-features-grid">
+                    <div class="nd-feature-card">
+                        <div class="nd-feature-icon" aria-hidden="true">&#128214;</div>
+                        <h3>Authorised Course Library</h3>
+                        <p>Access approved curricula covering Border Management, Cybersecurity, Counter-Trafficking, and Immigration Ethics.</p>
+                    </div>
+                    <div class="nd-feature-card">
+                        <div class="nd-feature-icon" aria-hidden="true">&#127909;</div>
+                        <h3>Recorded Video Briefings</h3>
+                        <p>Stream on-demand training lectures, operational demonstrations, and technical workshops delivered by senior NIS faculty.</p>
+                    </div>
+                    <div class="nd-feature-card">
+                        <div class="nd-feature-icon" aria-hidden="true">&#128221;</div>
+                        <h3>Digital Assessments &amp; Exams</h3>
+                        <p>Complete timed quizzes, scenario evaluations, and formal certification examinations with instant transparent grading.</p>
+                    </div>
+                    <div class="nd-feature-card">
+                        <div class="nd-feature-icon" aria-hidden="true">&#128202;</div>
+                        <h3>Compliance &amp; Progress Tracking</h3>
+                        <p>Monitor module completion, mandatory rank requirements, and personal learning transcripts across your career.</p>
+                    </div>
+                    <div class="nd-feature-card">
+                        <div class="nd-feature-icon" aria-hidden="true">&#128187;</div>
+                        <h3>Live Virtual Classrooms</h3>
+                        <p>Join scheduled instructor-led seminars and BigBlueButton virtual training sessions directly from your Command.</p>
+                    </div>
+                    <div class="nd-feature-card">
+                        <div class="nd-feature-icon" aria-hidden="true">&#127891;</div>
+                        <h3>Verifiable NIS Certificates</h3>
+                        <p>Earn official Academy completion credentials upon meeting course and examination standards.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS / LEARNING & ASSESSMENT JOURNEY -->
+        <section class="nd-section nd-bg-white nd-pattern-light" id="how-it-works">
+            <div class="nd-container">
+                <div class="nd-section-header">
+                    <h2 class="nd-h2">Your Learning &amp; Assessment Journey</h2>
+                    <p class="nd-subtitle">
+                        A clear, structured progression from officer authentication to verifiable course completion.
+                    </p>
+                </div>
+
+                <div class="nd-roadmap-grid">
+                    <div class="nd-step-card">
+                        <div class="nd-step-top">
+                            <div class="nd-step-tile nd-tile-primary">01</div>
+                            <span class="nd-step-watermark" aria-hidden="true">01</span>
+                        </div>
+                        <h3>Officer Authentication</h3>
+                        <p>Sign in securely with your authorised NIS-DA credentials and numeric Service Number identity.</p>
+                    </div>
+
+                    <div class="nd-step-card">
+                        <div class="nd-step-top">
+                            <div class="nd-step-tile nd-tile-outline">02</div>
+                            <span class="nd-step-watermark" aria-hidden="true">02</span>
+                        </div>
+                        <h3>Course Enrolment</h3>
+                        <p>Access mandatory rank-based programmes or enrol in approved operational training courses.</p>
+                    </div>
+
+                    <div class="nd-step-card">
+                        <div class="nd-step-top">
+                            <div class="nd-step-tile nd-tile-primary">03</div>
+                            <span class="nd-step-watermark" aria-hidden="true">03</span>
+                        </div>
+                        <h3>Materials &amp; Live Classes</h3>
+                        <p>Study structured modules, watch recorded briefings, and attend scheduled live virtual sessions.</p>
+                    </div>
+
+                    <div class="nd-step-card">
+                        <div class="nd-step-top">
+                            <div class="nd-step-tile nd-tile-accent">04</div>
+                            <span class="nd-step-watermark" aria-hidden="true">04</span>
+                        </div>
+                        <h3>Assessments &amp; Certification</h3>
+                        <p>Complete assessments, achieve course completion, and receive verifiable certificates where applicable.</p>
+                    </div>
+                </div>
+
+                <div class="nd-roadmap-cta-wrap">
+                    <div class="nd-roadmap-cta">
+                        <span>Ready to begin your professional development?</span>
+                        <a href="{{{ enterurl }}}" class="nd-btn nd-btn-solid">Start Learning Now &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSE CATALOG GRID (LIVE MOODLE COURSES WITH REAL NIS PHOTOS) -->
+        <section class="nd-section nd-bg-tint" id="courses">
+            <div class="nd-container">
+                <div class="nd-section-header">
+                    <h2 class="nd-h2">Explore NIS-DA Training Programmes</h2>
+                    <p class="nd-subtitle">
+                        Live courses published on the Nigeria Immigration Service Digital Academy Moodle platform.
+                    </p>
+                </div>
+
+                {{#hascourses}}
+                <div class="nd-courses-grid">
+                    {{#coursecards}}
+                        <a href="{{{ url }}}" class="nd-course-card">
+                            <div class="nd-course-thumb">
+                                <img src="{{{ coverurl }}}" alt="{{fullname}}" loading="lazy">
+                                <span class="nd-course-badge">{{category}}</span>
+                            </div>
+                            <div class="nd-course-body">
+                                <span class="nd-course-code">{{shortname}}</span>
+                                <h3>{{fullname}}</h3>
+                                <p>{{summary}}</p>
+                            </div>
+                            <div class="nd-course-footer">
+                                <span class="nd-course-meta">Authorised Programme</span>
+                                <span class="nd-course-cta">Open Course &rarr;</span>
+                            </div>
+                        </a>
+                    {{/coursecards}}
+                </div>
+                {{/hascourses}}
+
+                {{^hascourses}}
+                <div class="nd-empty-card">
+                    <p>No published training programmes are currently listed publicly. Authorised officers may sign in to view assigned rank courses.</p>
+                </div>
+                {{/hascourses}}
+
+                <div class="nd-center-action">
+                    <a href="{{{ coursesurl }}}" class="nd-btn nd-btn-solid nd-btn-lg">
+                        Browse Full Course Catalogue &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE VIRTUAL CLASSES (ACTUAL SCHEDULED MOODLE SESSIONS) -->
+        <section class="nd-section nd-bg-white" id="live-classes">
+            <div class="nd-container">
+                <div class="nd-section-header">
+                    <h2 class="nd-h2">Upcoming Live Virtual Classes</h2>
+                    <p class="nd-subtitle">
+                        Scheduled BigBlueButton classrooms and Academy calendar sessions.
+                    </p>
+                </div>
+
+                {{#hasliveclasses}}
+                    <div class="nd-sessions-wrap">
+                        <table class="nd-sessions-table">
+                            <thead>
+                                <tr>
+                                    <th>Training Session</th>
+                                    <th>Instructor</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Duration</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#liveclasses}}
+                                    <tr>
+                                        <td>
+                                            <strong>{{title}}</strong>
+                                            <div class="nd-session-sub">{{course}}</div>
+                                        </td>
+                                        <td>{{instructor}}</td>
+                                        <td>{{date}} &middot; {{time}}</td>
+                                        <td>{{duration}}</td>
+                                        <td><span class="nd-status-pill">{{status}}</span></td>
+                                        <td><a href="{{{ url }}}" class="nd-update-link">Join / View &rarr;</a></td>
+                                    </tr>
+                                {{/liveclasses}}
+                            </tbody>
+                        </table>
+                    </div>
+                {{/hasliveclasses}}
+
+                {{^hasliveclasses}}
+                    <div class="nd-empty-card nd-empty-flex">
+                        <div>
+                            <h3>No live virtual classes are currently scheduled.</h3>
+                            <p>Scheduled instructor-led briefings and virtual classrooms appear here automatically once added to the Moodle Training Calendar.</p>
+                        </div>
+                        <a href="{{{ calendarurl }}}" class="nd-btn nd-btn-outline">Open Training Calendar</a>
+                    </div>
+                {{/hasliveclasses}}
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION & OFFICIAL NIS / ACADEMY SUPPORT -->
+        <section class="nd-section nd-bg-tint" id="support">
+            <div class="nd-container">
+                <div class="nd-section-header">
+                    <h2 class="nd-h2">Frequently Asked Questions</h2>
+                    <p class="nd-subtitle">
+                        Guidance on officer authentication, course enrolment, and official Service contact channels.
+                    </p>
+                </div>
+
+                <div class="nd-faq-stack">
+                    <div class="nd-faq-item">
+                        <button type="button" class="nd-faq-trigger" aria-expanded="true">
+                            <span>How do NIS officers sign in to the Digital Academy?</span>
+                            <span class="nd-faq-plus" aria-hidden="true">+</span>
+                        </button>
+                        <div class="nd-faq-panel is-open">
+                            <p>Click <strong>Officer Login</strong> and enter your authorised NIS Digital Academy username and password. New officers can register using their numeric Service Number and official NIS Rank.</p>
+                        </div>
+                    </div>
+
+                    <div class="nd-faq-item">
+                        <button type="button" class="nd-faq-trigger" aria-expanded="false">
+                            <span>How are mandatory rank-based courses assigned?</span>
+                            <span class="nd-faq-plus" aria-hidden="true">+</span>
+                        </button>
+                        <div class="nd-faq-panel">
+                            <p>Officers are organised into official NIS Rank cohorts (CGI through IA-III). Mandatory training programmes assigned to your rank or directorate automatically appear on your Dashboard.</p>
+                        </div>
+                    </div>
+
+                    <div class="nd-faq-item">
+                        <button type="button" class="nd-faq-trigger" aria-expanded="false">
+                            <span>Where do I get technical help with my Academy account?</span>
+                            <span class="nd-faq-plus" aria-hidden="true">+</span>
+                        </button>
+                        <div class="nd-faq-panel">
+                            <p>For login issues, Service Number updates, or course access support, contact the <strong>NIS Digital Academy Technical Help Desk</strong> (ICT &amp; Training Directorate) through your Command Training Officer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NATIVE MOODLE MAIN CONTENT HOOK (NON-INTRUSIVE) -->
+        <div id="page-content" class="nd-moodle-hidden-hook" aria-hidden="true">
+            <div id="region-main-box">
+                <div id="region-main">
+                    {{{ output.main_content }}}
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM CTA BANNER (DEEP NIS GREEN + GLOW) -->
+        <section class="nd-cta-banner nd-bg-brand nd-pattern-dark">
+            <div class="nd-container nd-cta-inner">
+                <h2 class="nd-cta-title">Built for NIS Officers <span class="nd-accent">Across All Commands</span></h2>
+                <p class="nd-cta-desc">
+                    Access authorised courses, engage with Academy instructors, and maintain your official
+                    professional training record through a secure, mobile-ready platform.
+                </p>
+                <div class="nd-hero-ctas">
+                    <a class="nd-hero-btn-white" href="{{{ enterurl }}}">
+                        Enter the Academy &rarr;
+                    </a>
+                    <a class="nd-hero-btn-glass" href="{{{ coursesurl }}}">
+                        Browse Courses
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4-COLUMN BRANDED FOOTER -->
+    <footer class="nd-footer nis-footer">
+        <div class="nd-container">
+            <div class="nd-footer-grid">
+                <div class="nd-footer-brand">
+                    <a class="nd-brand nd-brand-footer" href="{{{ homeurl }}}">
+                        <img src="{{{ logourl }}}" alt="Nigeria Immigration Service Crest" class="nd-brand-logo-lg">
+                        <span class="nd-brand-text">
+                            <strong>Nigeria Immigration Service</strong>
+                            <small>DIGITAL ACADEMY</small>
+                        </span>
+                    </a>
+                    <p>
+                        Delivering continuous professional training and digital capacity building for Nigeria
+                        Immigration Service personnel nationwide.
+                    </p>
+                </div>
+
+                <div class="nd-footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="{{{ homeurl }}}">Home</a>
+                    <a href="#about-academy">About the Academy</a>
+                    <a href="{{{ coursesurl }}}">Courses</a>
+                    <a href="#live-classes">Live Classes</a>
+                    <a href="{{{ calendarurl }}}">Training Calendar</a>
+                </div>
+
+                <div class="nd-footer-col">
+                    <h4>Support &amp; Access</h4>
+                    <a href="#support">Help Centre &amp; FAQ</a>
+                    <a href="{{{ loginurl }}}">Officer Login</a>
+                    <a href="{{{ privacyurl }}}">Privacy Policy</a>
+                    <a href="https://immigration.gov.ng/" target="_blank" rel="noopener noreferrer">Official NIS Website &#8599;</a>
+                </div>
+
+                <div class="nd-footer-col">
+                    <h4>NIS Headquarters</h4>
+                    <span class="nd-footer-meta">Umar Musa Yar&rsquo;Adua Expressway, Sauka, Abuja, FCT, Nigeria</span>
+                    <a href="mailto:nis.servicom@nigeriaimmigration.gov.ng">nis.servicom@nigeriaimmigration.gov.ng</a>
+                    <a href="tel:+2349121900655">+234-912-190-0655</a>
+                </div>
+            </div>
+
+            <div class="nd-footer-bottom">
+                <span>&copy; {{currentyear}} Nigeria Immigration Service. All rights reserved.</span>
+                <span>NIS Digital Academy (NIS-DA)</span>
+            </div>
+        </div>
+    </footer>
+
+    {{{ output.standard_end_of_body_html }}}
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    // Accessible mobile menu toggle
+    var menuToggle = document.querySelector('.nis-menu-toggle');
+    var nav = document.getElementById('nis-primary-nav');
+    if (menuToggle && nav) {
+        menuToggle.addEventListener('click', function () {
+            var isOpen = nav.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (nav.classList.contains('is-open')) {
+                    nav.classList.remove('is-open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    }
+
+    // FAQ Accordion toggles
+    document.querySelectorAll('.nd-faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            var panel = btn.nextElementSibling;
+            if (panel) {
+                panel.classList.toggle('is-open', !expanded);
+            }
+        });
+    });
+
+    // Automatic full-bleed photographic hero slideshow
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.nis-hero-slide'));
+    var current = 0;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showSlide(index) {
+        if (!slides.length) {
+            return;
+        }
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (s, i) {
+            s.classList.toggle('is-active', i === current);
+        });
+    }
+
+    showSlide(0);
+    if (!reducedMotion && slides.length > 1) {
+        window.setInterval(function () {
+            showSlide(current + 1);
+        }, 6500);
+    }
+})();
+</script>
+</body>
+</html>

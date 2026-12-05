@@ -1,0 +1,116 @@
+{{!
+    @template theme_nisda/login
+
+    NIS Digital Academy (NIS-DA) Branded Login & Sign-Up Page.
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper">
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="container-fluid p-0 m-0">
+        <div class="nisda-login-shell">
+            <div class="nisda-login-grid">
+                <div class="nisda-login-showcase">
+                    <div>
+                        <div>
+                            <a href="{{{ homeurl }}}">
+                                <img src="{{{ logourl }}}" alt="Nigeria Immigration Service Crest" class="nisda-login-crest">
+                            </a>
+                        </div>
+                        <h1>NIS Digital Academy</h1>
+                        <p>
+                            Welcome to the official Nigeria Immigration Service (NIS-DA) Enterprise Learning,
+                            Rank-Based Training &amp; Certification Portal.
+                        </p>
+                        <ul class="nisda-login-highlights">
+                            <li>Secure Officer Authentication &amp; Numeric Service Number Identity</li>
+                            <li>Mandatory Rank-to-Course Training &amp; Compliance Tracking</li>
+                            <li>Interactive Video Courses, Quizzes &amp; Proctored Examinations</li>
+                            <li>Verifiable Institutional Certificates &amp; Transcripts</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-top border-light border-opacity-25 small text-light opacity-75">
+                        &copy; Nigeria Immigration Service &bull; NIS Digital Academy (NIS-DA)
+                    </div>
+                </div>
+
+                <div class="nisda-login-form-pane">
+                    <div class="mb-3 d-flex align-items-center justify-content-end">
+                        <a href="{{{ homeurl }}}" class="small text-decoration-none fw-bold" style="color:#207027;">
+                            &larr; Back to Academy Home
+                        </a>
+                    </div>
+                    <div id="region-main">
+                        <div class="login-wrapper">
+                            <div class="login-container">
+                                {{{ output.main_content }}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{{ output.standard_end_of_body_html }}}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Enforce digits-only (5 digits max) on signup Service Number input (#id_username)
+    var signupUser = document.getElementById('id_username');
+    if (signupUser) {
+        signupUser.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5);
+        });
+    }
+
+    // Single unified eye visibility toggle on both login (#password) and signup (#id_password)
+    var pwInput = document.getElementById('password') || document.getElementById('id_password');
+    if (!pwInput) {
+        return;
+    }
+    var host = pwInput.closest('.login-form-password') || pwInput.closest('.felement') || pwInput.parentElement;
+    if (!host || host.querySelector('.nisda-pw-toggle')) {
+        return;
+    }
+
+    var eyeOpen = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var eyeOff = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nisda-pw-toggle';
+    btn.setAttribute('aria-label', 'Show password');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = eyeOpen;
+
+    btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var target = document.getElementById('password') || document.getElementById('id_password');
+        if (!target) {
+            return;
+        }
+        var isHidden = target.type === 'password';
+        target.type = isHidden ? 'text' : 'password';
+        btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        btn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+        btn.innerHTML = isHidden ? eyeOff : eyeOpen;
+    });
+
+    host.appendChild(btn);
+});
+</script>
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

@@ -1,0 +1,1770 @@
+// NIS Digital Academy (NIS-DA) Modern UI Stylesheet
+// Inspired by buk.distinction.app/home visual system in Official NIS Green (#207027 / #103E23)
+
+:root {
+    --nd-primary: #207027;
+    --nd-primary-hover: #18581E;
+    --nd-dark: #103E23;
+    --nd-darker: #0B2D19;
+    --nd-accent: #34D399;
+    --nd-accent-solid: #10B981;
+    --nd-gold: #D4AF37;
+    --nd-ink: #0F172A;
+    --nd-muted: #475569;
+    --nd-border: #E2E8F0;
+    --nd-tint: #F5F7F5;
+    --nd-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--nd-sans) !important;
+    background-color: #FFFFFF;
+    color: var(--nd-ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+.nis-site-wrapper {
+    width: 100%;
+    overflow-x: clip;
+}
+
+.nd-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+// =========================================================================
+// INTERNAL MOODLE NAVBAR (Dashboard, Courses, Admin)
+// =========================================================================
+.navbar.fixed-top {
+    background-color: var(--nd-dark) !important;
+    border-bottom: 3px solid var(--nd-primary) !important;
+    box-shadow: 0 2px 12px rgba(16, 62, 35, 0.2);
+    min-height: 68px;
+}
+
+.navbar.fixed-top .navbar-brand,
+.navbar.fixed-top .nav-link,
+.navbar.fixed-top .usermenu .login,
+.navbar.fixed-top .usermenu .login a,
+.navbar.fixed-top .btn-link,
+.navbar.fixed-top .icon {
+    color: #FFFFFF !important;
+}
+
+.navbar.fixed-top .nav-link:hover,
+.navbar.fixed-top .nav-link.active {
+    color: #A7F3D0 !important;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 0.5rem;
+}
+
+.navbar.fixed-top .dropdown-menu .dropdown-item,
+.navbar.fixed-top .dropdown-menu .icon {
+    color: var(--nd-ink) !important;
+}
+
+.nisda-navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none !important;
+}
+
+.nisda-navbar-brand img {
+    height: 42px;
+    width: auto;
+}
+
+.nisda-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.nisda-brand-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.nisda-brand-sub {
+    font-size: 0.68rem;
+    color: #A7F3D0;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background-color: var(--nd-primary) !important;
+    border-color: var(--nd-primary) !important;
+    font-weight: 600;
+    border-radius: 0.65rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--nd-dark) !important;
+    border-color: var(--nd-dark) !important;
+}
+
+// =========================================================================
+// STICKY 3-ZONE WHITE NAVBAR (Distinction Style)
+// =========================================================================
+.nisda-landing-page {
+    background-color: #FFFFFF;
+    margin: 0;
+    padding: 0 !important;
+}
+
+.nd-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    height: 92px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+}
+
+.nd-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.nd-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none !important;
+    flex-shrink: 0;
+}
+
+.nd-brand-logo {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.nd-brand-logo-lg {
+    height: 54px;
+    width: auto;
+    display: block;
+}
+
+.nd-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.nd-brand-text strong {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--nd-dark);
+    letter-spacing: -0.01em;
+}
+
+.nd-brand-text small {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #64748B;
+    text-transform: uppercase;
+}
+
+.nd-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.85rem;
+}
+
+.nd-nav-links a {
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 600;
+    transition: color 0.18s ease;
+    white-space: nowrap;
+}
+
+.nd-nav-links a:hover,
+.nd-nav-links a.is-active {
+    color: var(--nd-primary);
+}
+
+.nd-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.nd-mobile-actions {
+    display: none;
+}
+
+.nd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nd-btn-lg {
+    padding: 0.9rem 1.85rem;
+    border-radius: 0.75rem;
+    font-size: 0.98rem;
+}
+
+.nd-btn-outline {
+    border: 2px solid var(--nd-primary);
+    color: var(--nd-primary) !important;
+    background: transparent;
+}
+
+.nd-btn-outline:hover {
+    background: var(--nd-primary);
+    color: #FFFFFF !important;
+}
+
+.nd-btn-solid {
+    border: 2px solid var(--nd-primary);
+    background: var(--nd-primary);
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(32, 112, 39, 0.25);
+}
+
+.nd-btn-solid:hover {
+    background: var(--nd-dark);
+    border-color: var(--nd-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(16, 62, 35, 0.3);
+}
+
+.nd-menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid #CBD5E1;
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nd-menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--nd-dark);
+}
+
+// =========================================================================
+// FULL-BLEED CENTERED HERO SLIDESHOW (Distinction Style + Real NIS Photos)
+// =========================================================================
+@keyframes nisSlowZoom {
+    0% {
+        transform: scale(1.0);
+    }
+    100% {
+        transform: scale(1.07);
+    }
+}
+
+@keyframes ndPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.3);
+    }
+}
+
+.nd-hero {
+    position: relative;
+    min-height: 680px;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5.5rem 0 4rem;
+}
+
+.nd-hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.nd-hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.15s ease-in-out;
+}
+
+.nd-hero-slide.is-active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.nd-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+
+.nd-hero-slide.is-active .nd-hero-img {
+    animation: nisSlowZoom 7.5s ease-out forwards;
+}
+
+.nd-hero.is-paused .nd-hero-slide.is-active .nd-hero-img {
+    animation-play-state: paused;
+}
+
+.nd-hero-tint {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 45, 25, 0.76) 0%,
+        rgba(16, 62, 35, 0.72) 50%,
+        rgba(11, 45, 25, 0.90) 100%
+    );
+}
+
+.nd-hero-pattern,
+.nd-pattern-dark::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.09'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.nd-hero-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.nd-hero-bottom-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90px;
+    z-index: 4;
+    background: linear-gradient(to top, rgba(11, 45, 25, 0.75), transparent);
+    pointer-events: none;
+}
+
+.nd-hero-content {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 980px;
+}
+
+.nd-hero-pill {
+    display: inline-block;
+    background-color: var(--nd-accent-solid);
+    color: #FFFFFF;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.15rem;
+    border-radius: 9999px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.nd-hero-title {
+    font-size: 4.1rem;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin: 0 0 1.5rem;
+    max-width: 920px;
+}
+
+.nd-accent {
+    color: var(--nd-accent);
+}
+
+.nd-hero-lead {
+    font-size: 1.32rem;
+    font-weight: 500;
+    line-height: 1.62;
+    color: rgba(241, 245, 249, 0.94);
+    max-width: 740px;
+    margin: 0 0 2.25rem;
+}
+
+.nd-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.nd-hero-btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #FFFFFF;
+    color: var(--nd-dark) !important;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.95rem 2rem;
+    border-radius: 0.75rem;
+    text-decoration: none !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nd-hero-btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+}
+
+.nd-hero-btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.42);
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.95rem 2rem;
+    border-radius: 0.75rem;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nd-hero-btn-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: #FFFFFF;
+}
+
+// Discreet Centered Slideshow Controls
+.nd-hero-controls {
+    margin-top: 3rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(11, 45, 25, 0.55);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    padding: 0.45rem 1rem;
+}
+
+.nd-ctrl-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+.nd-ctrl-btn:hover {
+    background: var(--nd-accent-solid);
+    border-color: var(--nd-accent-solid);
+}
+
+.nd-slide-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.nd-dot-btn {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nd-dot-btn.is-active {
+    width: 26px;
+    background: var(--nd-accent);
+}
+
+.nd-slide-meta {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    margin-left: 0.25rem;
+}
+
+// =========================================================================
+// SHARED SECTION STYLES & ALTERNATING BANDS
+// =========================================================================
+.nd-section {
+    position: relative;
+    padding: 5.5rem 0;
+}
+
+.nd-bg-white {
+    background-color: #FFFFFF;
+}
+
+.nd-bg-tint {
+    background-color: var(--nd-tint);
+}
+
+.nd-bg-brand {
+    background-color: var(--nd-dark);
+    color: #FFFFFF;
+    overflow: hidden;
+}
+
+.nd-pattern-dark {
+    position: relative;
+}
+
+.nd-pattern-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.nd-pattern-dark > .nd-container {
+    position: relative;
+    z-index: 2;
+}
+
+.nd-pattern-light {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23207027' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.nd-section-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 3.5rem;
+}
+
+.nd-pill {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+}
+
+.nd-pill-light {
+    background-color: #ECFDF5;
+    color: var(--nd-primary);
+    border: 1px solid #D1FAE5;
+}
+
+.nd-pill-dark {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--nd-accent);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nd-h2 {
+    font-size: 2.85rem;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--nd-ink);
+    margin: 0 0 1rem;
+}
+
+.nd-h2-light {
+    color: #FFFFFF;
+}
+
+.nd-text-primary {
+    color: var(--nd-primary);
+}
+
+.nd-subtitle {
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--nd-muted);
+    margin: 0;
+}
+
+.nd-subtitle-light {
+    color: rgba(220, 252, 231, 0.85);
+}
+
+// =========================================================================
+// TRUST STRIP, STATS GRID & UPDATE PILL
+// =========================================================================
+.nd-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.nd-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: #334155;
+}
+
+.nd-trust-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    background: #ECFDF5;
+    color: var(--nd-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.nd-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 3rem;
+}
+
+.nd-stat-card {
+    background: #FFFFFF;
+    border: 1px solid #F1F5F9;
+    border-radius: 1rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nd-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(16, 62, 35, 0.1);
+}
+
+.nd-stat-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--nd-primary);
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+}
+
+.nd-stat-label {
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--nd-ink);
+}
+
+.nd-stat-note {
+    font-size: 0.82rem;
+    color: #64748B;
+    margin-top: 0.25rem;
+}
+
+.nd-update-pill-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.nd-update-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9999px;
+    padding: 0.5rem 1.25rem 0.5rem 0.55rem;
+    font-size: 0.88rem;
+}
+
+.nd-update-tag {
+    background: var(--nd-primary);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+}
+
+.nd-update-text {
+    color: #334155;
+    font-weight: 500;
+}
+
+.nd-update-link {
+    color: var(--nd-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nd-update-link:hover {
+    text-decoration: underline;
+}
+
+// =========================================================================
+// 3x2 FROSTED FEATURES GRID (Deep NIS Green Band)
+// =========================================================================
+.nd-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.nd-feature-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.nd-feature-card:hover {
+    background: rgba(255, 255, 255, 0.11);
+    transform: translateY(-6px);
+}
+
+.nd-feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 0.75rem;
+    background: rgba(52, 211, 153, 0.18);
+    color: var(--nd-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.35rem;
+}
+
+.nd-feature-card h3 {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 0.6rem;
+}
+
+.nd-feature-card p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: rgba(220, 252, 231, 0.78);
+    margin: 0;
+}
+
+// =========================================================================
+// 4-STEP ROADMAP (Distinction Style)
+// =========================================================================
+.nd-roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.25rem;
+    position: relative;
+}
+
+.nd-step-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.nd-step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.nd-step-tile {
+    width: 76px;
+    height: 76px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    box-shadow: 0 8px 20px rgba(16, 62, 35, 0.14);
+}
+
+.nd-tile-primary {
+    background: var(--nd-primary);
+    color: #FFFFFF;
+}
+
+.nd-tile-outline {
+    background: #FFFFFF;
+    color: var(--nd-primary);
+    border: 2px solid var(--nd-primary);
+}
+
+.nd-tile-accent {
+    background: var(--nd-accent-solid);
+    color: #FFFFFF;
+}
+
+.nd-step-watermark {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #F1F5F9;
+    line-height: 1;
+    user-select: none;
+}
+
+.nd-step-card h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--nd-ink);
+    margin: 0 0 0.55rem;
+}
+
+.nd-step-card p {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--nd-muted);
+    margin: 0;
+}
+
+.nd-roadmap-cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 3.5rem;
+}
+
+.nd-roadmap-cta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 1rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+// =========================================================================
+// 3-COLUMN COURSE CATALOG CARDS (Live Moodle Courses + Real NIS Photos)
+// =========================================================================
+.nd-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.nd-course-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none !important;
+    color: var(--nd-ink);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nd-course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 36px rgba(16, 62, 35, 0.12);
+}
+
+.nd-course-thumb {
+    position: relative;
+    height: 205px;
+    overflow: hidden;
+    background: var(--nd-dark);
+}
+
+.nd-course-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.nd-course-card:hover .nd-course-thumb img {
+    transform: scale(1.05);
+}
+
+.nd-course-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(16, 62, 35, 0.9);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+}
+
+.nd-course-body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.nd-course-code {
+    display: inline-block;
+    font-family: monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--nd-primary);
+    background: #ECFDF5;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+    width: fit-content;
+    margin-bottom: 0.65rem;
+}
+
+.nd-course-body h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--nd-ink);
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+}
+
+.nd-course-body p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--nd-muted);
+    margin: 0;
+}
+
+.nd-course-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+.nd-course-meta {
+    color: #64748B;
+    font-weight: 600;
+}
+
+.nd-course-cta {
+    color: var(--nd-primary);
+    font-weight: 800;
+}
+
+.nd-center-action {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+// =========================================================================
+// LIVE CLASSES TABLE & EMPTY STATE
+// =========================================================================
+.nd-sessions-wrap {
+    overflow-x: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 1rem;
+}
+
+.nd-sessions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+.nd-sessions-table th {
+    text-align: left;
+    padding: 1rem 1.25rem;
+    background: #F8FAFC;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.nd-sessions-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 0.92rem;
+}
+
+.nd-session-sub {
+    font-size: 0.8rem;
+    color: #64748B;
+}
+
+.nd-status-pill {
+    display: inline-block;
+    background: #ECFDF5;
+    color: var(--nd-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 9999px;
+}
+
+.nd-empty-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 1rem;
+    padding: 2rem;
+}
+
+.nd-empty-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.nd-empty-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--nd-ink);
+    margin: 0 0 0.35rem;
+}
+
+.nd-empty-card p {
+    margin: 0;
+    color: var(--nd-muted);
+    font-size: 0.92rem;
+}
+
+// =========================================================================
+// FAQ ACCORDION & CONTACT CARDS
+// =========================================================================
+.nd-faq-stack {
+    max-width: 820px;
+    margin: 0 auto 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.nd-faq-item {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nd-faq-item:hover {
+    border-color: rgba(32, 112, 39, 0.35);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+.nd-faq-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--nd-ink);
+    cursor: pointer;
+}
+
+.nd-faq-plus {
+    color: var(--nd-primary);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nd-faq-panel {
+    display: none;
+    padding: 0 1.5rem 1.35rem;
+    color: var(--nd-muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+.nd-faq-panel.is-open {
+    display: block;
+}
+
+.nd-faq-panel p {
+    margin: 0;
+}
+
+.nd-contact-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.nd-contact-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.nd-contact-card-accent {
+    border-top: 4px solid var(--nd-primary);
+}
+
+.nd-contact-card h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--nd-ink);
+    margin: 0 0 0.6rem;
+}
+
+.nd-contact-card p {
+    font-size: 0.92rem;
+    color: var(--nd-muted);
+    margin: 0 0 1.25rem;
+}
+
+.nd-contact-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.nd-contact-card a {
+    color: var(--nd-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nd-contact-card a:hover {
+    text-decoration: underline;
+}
+
+.nd-moodle-hidden-hook {
+    display: none;
+}
+
+// =========================================================================
+// BOTTOM CTA BANNER & 4-COLUMN FOOTER (Distinction Style)
+// =========================================================================
+.nd-cta-banner {
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.nd-cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 820px;
+}
+
+.nd-status-badge-top,
+.nd-op-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FFFFFF;
+}
+
+.nd-status-badge-top {
+    margin-bottom: 1.5rem;
+}
+
+.nd-pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #34D399;
+    display: inline-block;
+    animation: ndPulse 2s infinite;
+}
+
+.nd-cta-title {
+    font-size: 3.35rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin: 0 0 1.25rem;
+}
+
+.nd-cta-desc {
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: rgba(220, 252, 231, 0.85);
+    margin: 0 0 2.25rem;
+    max-width: 660px;
+}
+
+.nd-footer {
+    background-color: var(--nd-darker);
+    color: #FFFFFF;
+    padding: 4.5rem 0 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nd-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+.nd-brand-footer .nd-brand-text strong {
+    color: #FFFFFF;
+}
+
+.nd-brand-footer .nd-brand-text small {
+    color: var(--nd-accent);
+}
+
+.nd-footer-brand p {
+    margin: 1.1rem 0 1.25rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(220, 252, 231, 0.78);
+    max-width: 310px;
+}
+
+.nd-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.nd-footer-col h4 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 0.5rem;
+}
+
+.nd-footer-col a,
+.nd-footer-meta {
+    color: rgba(220, 252, 231, 0.8);
+    text-decoration: none;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.nd-footer-col a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.nd-footer-bottom {
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.84rem;
+    color: rgba(220, 252, 231, 0.72);
+}
+
+// =========================================================================
+// LOGIN & SIGN-UP PAGE
+// =========================================================================
+html:has(body.pagelayout-login),
+body.pagelayout-login {
+    background: linear-gradient(135deg, rgba(11, 45, 25, 0.88) 0%, rgba(16, 62, 35, 0.82) 100%),
+                url([[pix:theme_nisda|login-bg]]) center center / cover no-repeat fixed !important;
+    min-height: 100vh;
+}
+
+.pagelayout-login #page-wrapper,
+.pagelayout-login #page {
+    background: transparent !important;
+    min-height: 100vh;
+}
+
+.nisda-login-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem;
+}
+
+.nisda-login-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    max-width: 1020px;
+    width: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: #FFFFFF;
+}
+
+.nisda-login-showcase {
+    background: linear-gradient(160deg, rgba(11, 45, 25, 0.92) 0%, rgba(16, 62, 35, 0.82) 55%, rgba(11, 45, 25, 0.94) 100%),
+                url([[pix:theme_nisda|hero-hq-twilight]]) center center / cover no-repeat;
+    color: #FFFFFF;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.nisda-login-badge {
+    display: inline-block;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: var(--nd-accent);
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    width: fit-content;
+}
+
+.nisda-login-crest {
+    width: 88px;
+    height: auto;
+    margin: 1.25rem 0 1rem;
+}
+
+.nisda-login-showcase h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin-bottom: 0.75rem;
+}
+
+.nisda-login-showcase p {
+    color: #DCECE0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+.nisda-login-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.nisda-login-highlights li {
+    font-size: 0.9rem;
+    color: #EAF3EC;
+    padding-left: 1.1rem;
+    position: relative;
+}
+
+.nisda-login-highlights li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: var(--nd-accent);
+}
+
+.nisda-login-form-pane {
+    padding: 2.75rem 2.5rem;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nisda-login-form-pane .login-wrapper,
+.nisda-login-form-pane .login-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    background: transparent !important;
+}
+
+.pagelayout-login .login-heading {
+    text-align: center !important;
+}
+
+.pagelayout-login .login-container button[data-modal="alert"],
+.pagelayout-login .login-container .d-flex:has(button[data-modal="alert"]),
+.pagelayout-login .login-divider:last-of-type,
+.pagelayout-login .btn-footer-popover,
+.pagelayout-login #page-footer {
+    display: none !important;
+}
+
+.pagelayout-login .login-form-username,
+.pagelayout-login .login-form-password,
+.pagelayout-login .login-form-username .form-control,
+.pagelayout-login .login-form-password .form-control,
+.pagelayout-login .login-form-password .input-group,
+.pagelayout-login .login-form-password .toggle-sensitive-wrapper,
+.pagelayout-login .login-form-submit .btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+// Hide Moodle's dynamically injected toggle-sensitive-btn & browser native password reveal so only ONE clean eye icon appears
+.pagelayout-login .toggle-sensitive-btn,
+.pagelayout-login .toggle-sensitive-wrapper button:not(.nisda-pw-toggle) {
+    display: none !important;
+}
+
+.pagelayout-login input[type="password"]::-ms-reveal,
+.pagelayout-login input[type="password"]::-ms-clear {
+    display: none !important;
+}
+
+.pagelayout-login .login-form-password,
+.pagelayout-login #fitem_id_password .felement {
+    position: relative !important;
+}
+
+.pagelayout-login .login-form-password input#password,
+.pagelayout-login #fitem_id_password input#id_password {
+    padding-right: 3rem !important;
+    width: 100% !important;
+    border-radius: 0.55rem !important;
+}
+
+.pagelayout-login .nisda-pw-toggle {
+    position: absolute !important;
+    right: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent !important;
+    border: none !important;
+    padding: 0.35rem;
+    cursor: pointer;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 25;
+    border-radius: 0.35rem;
+    width: auto !important;
+    height: auto !important;
+}
+
+.pagelayout-login .nisda-pw-toggle:hover,
+.pagelayout-login .nisda-pw-toggle:focus-visible {
+    color: #207027;
+    background: rgba(32, 112, 39, 0.08) !important;
+}
+
+// Signup Page Polish (Full-width inputs, selects, centered heading, clean spacing)
+.pagelayout-login .mform {
+    width: 100%;
+}
+
+.pagelayout-login .mform .fitem,
+.pagelayout-login .mform .felement,
+.pagelayout-login .mform .form-control,
+.pagelayout-login .mform .form-select,
+.pagelayout-login .mform select,
+.pagelayout-login .mform input[type="text"],
+.pagelayout-login .mform input[type="password"],
+.pagelayout-login .mform input[type="email"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.pagelayout-login .mform .col-form-label {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #1E293B;
+    padding-bottom: 0.3rem;
+}
+
+.pagelayout-login .mform .form-control,
+.pagelayout-login .mform .form-select,
+.pagelayout-login .mform select {
+    min-height: 44px;
+    border-radius: 0.55rem;
+    border: 1px solid #CBD5E1;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.94rem;
+}
+
+.pagelayout-login .mform .form-control:focus,
+.pagelayout-login .mform .form-select:focus,
+.pagelayout-login .mform select:focus {
+    border-color: #207027;
+    box-shadow: 0 0 0 0.2rem rgba(32, 112, 39, 0.16);
+}
+
+.pagelayout-login .mform #fitem_id_passwordpolicyinfo .felement {
+    background: #F5F7F5;
+    border: 1px solid #D8E4D8;
+    border-radius: 0.55rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.pagelayout-login .mform fieldset.collapsible {
+    border-top: 1px solid #E2E8F0;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+}
+
+.pagelayout-login .mform #fgroup_id_buttonar .felement {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.pagelayout-login .mform #id_submitbutton {
+    flex: 1;
+    min-height: 46px;
+    font-weight: 700;
+}
+
+.pagelayout-login .mform #id_cancel {
+    min-height: 46px;
+    font-weight: 600;
+}
+
+.pagelayout-login .fdescription.required {
+    font-size: 0.8rem;
+    color: #64748B;
+    margin-top: 0.75rem;
+}
+
+// =========================================================================
+// RESPONSIVE BREAKPOINTS (1024px, 768px, 430px, 390px, 360px)
+// =========================================================================
+@media (max-width: 1080px) {
+    .nd-menu-toggle {
+        display: inline-flex;
+    }
+
+    .nd-nav-actions {
+        display: none;
+    }
+
+    .nd-nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 1rem;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+        gap: 0.5rem;
+        z-index: 1050;
+    }
+
+    .nd-nav-links.is-open {
+        display: flex;
+    }
+
+    .nd-nav-links a {
+        padding: 0.65rem 0.5rem;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .nd-mobile-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        margin-top: 0.75rem;
+    }
+
+    .nd-features-grid,
+    .nd-courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nd-roadmap-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nd-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .nd-container {
+        padding: 0 1.25rem;
+    }
+
+    .nd-hero {
+        min-height: 600px;
+        padding: 4rem 0 3rem;
+    }
+
+    .nd-hero-title {
+        font-size: 2.35rem;
+    }
+
+    .nd-hero-lead {
+        font-size: 1.05rem;
+    }
+
+    .nd-h2,
+    .nd-cta-title {
+        font-size: 2rem;
+    }
+
+    .nd-section {
+        padding: 3.75rem 0;
+    }
+
+    .nd-features-grid,
+    .nd-courses-grid,
+    .nd-roadmap-grid,
+    .nd-contact-cards,
+    .nd-footer-grid,
+    .nisda-login-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nd-brand-text strong {
+        font-size: 0.92rem;
+    }
+
+    .nd-brand-logo {
+        height: 40px;
+    }
+
+    // Mobile Login & Sign-Up: compact header showing ONLY NIS Logo + "NIS Digital Academy"
+    .nisda-login-shell {
+        padding: 1rem 0.75rem;
+        align-items: flex-start;
+    }
+
+    .nisda-login-showcase {
+        padding: 2rem 1.25rem 1.5rem;
+        text-align: center;
+        align-items: center;
+    }
+
+    .nisda-login-showcase p,
+    .nisda-login-showcase .nisda-login-highlights,
+    .nisda-login-showcase > div:last-child {
+        display: none !important;
+    }
+
+    .nisda-login-crest {
+        width: 64px;
+        margin: 0 auto 0.65rem;
+    }
+
+    .nisda-login-showcase h1 {
+        font-size: 1.45rem;
+        margin-bottom: 0;
+    }
+
+    .nisda-login-form-pane {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .nd-hero-slide,
+    .nd-course-card,
+    .nd-feature-card {
+        transition: none !important;
+    }
+    .nd-hero-slide.is-active .nd-hero-img,
+    .nd-pulse-dot {
+        animation: none !important;
+    }
+}
