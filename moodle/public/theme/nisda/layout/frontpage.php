@@ -55,12 +55,13 @@ $heroslides = [
     ],
 ];
 
-// Retrieve live Moodle data via theme_nisda\frontpage_data (never fabricated).
-$programmes = \theme_nisda\frontpage_data::get_training_programmes();
-$liveclasses = \theme_nisda\frontpage_data::get_live_classes();
-$resources = \theme_nisda\frontpage_data::get_learning_resources();
-$stats = \theme_nisda\frontpage_data::get_training_statistics();
-$announcements = \theme_nisda\frontpage_data::get_announcements();
+// Retrieve live Moodle data via 5-minute cached bundle (never fabricated, zero repeated SQL load).
+$bundle = \theme_nisda\frontpage_data::get_cached_bundle();
+$programmes = $bundle['programmes'];
+$liveclasses = $bundle['liveclasses'];
+$resources = $bundle['resources'];
+$stats = $bundle['stats'];
+$announcements = $bundle['announcements'];
 
 // Flatten visible Moodle courses for the 3-column Course Catalog cards with real NIS cover photos.
 $coverpool = [

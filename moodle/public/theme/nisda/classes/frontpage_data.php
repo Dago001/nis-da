@@ -14,6 +14,31 @@ defined('MOODLE_INTERNAL') || die();
 class frontpage_data {
 
     /**
+     * Return all frontpage data from a fast 5-minute local cache (eliminates 12+ SQL queries per page load).
+     *
+     * @return array
+     */
+    public static function get_cached_bundle(): array {
+        global $CFG;
+        $cachefile = $CFG->localcachedir . '/nisda_frontpage_bundle.json';
+        if (file_exists($cachefile) && (time() - filemtime($cachefile)) < 300) {
+            $decoded = json_decode((string) file_get_contents($cachefile), true);
+            if (is_array($decoded)) {
+                return $decoded;
+            }
+        }
+        $bundle = [
+            'programmes' => self::get_training_programmes(),
+            'liveclasses' => self::get_live_classes(),
+            'resources' => self::get_learning_resources(),
+            'stats' => self::get_training_statistics(),
+            'announcements' => self::get_announcements(),
+        ];
+        @file_put_contents($cachefile, json_encode($bundle), LOCK_EX);
+        return $bundle;
+    }
+
+    /**
      * Get visible course categories and their visible courses.
      *
      * @return array

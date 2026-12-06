@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: nis-digital-academy
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login/index.php
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: MOODLE_DATAROOT
+        value: /var/www/moodledata
+      - key: PGSSLMODE
+        value: require

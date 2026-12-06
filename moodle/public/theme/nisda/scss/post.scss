@@ -64,16 +64,45 @@ body {
     color: #FFFFFF !important;
 }
 
-// Global Contrast Fixes for Moodle Badges, Secondary Buttons & Footer Help Button
+// Global Contrast Fixes for Moodle Badges, Secondary/Outline Buttons & Footer Help Button
 .badge.bg-secondary,
 .badge.text-bg-secondary,
 .badge.bg-primary,
 .badge.text-bg-primary,
 .badge.bg-dark,
-.btn-secondary,
-.btn-secondary .icon,
 .btn-footer-popover,
 .btn-footer-popover .icon {
+    color: #FFFFFF !important;
+}
+
+.btn-secondary,
+.btn-secondary .icon {
+    background-color: #103E23 !important;
+    border-color: #103E23 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: #207027 !important;
+    border-color: #207027 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-outline-secondary,
+.btn-outline-primary {
+    background-color: #FFFFFF !important;
+    border-color: #207027 !important;
+    color: #103E23 !important;
+    font-weight: 600;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus,
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: #103E23 !important;
+    border-color: #103E23 !important;
     color: #FFFFFF !important;
 }
 

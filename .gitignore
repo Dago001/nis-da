@@ -32,3 +32,4 @@ Thumbs.db
 /moodle/vendor
 /moodledata
 /database/database.sqlite
+/*.sql
