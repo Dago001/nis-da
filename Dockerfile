@@ -35,6 +35,7 @@ RUN { \
     echo 'post_max_size = 32M'; \
     echo 'max_execution_time = 120'; \
     echo 'expose_php = Off'; \
+    echo 'zend.exception_ignore_args = On'; \
     echo 'display_errors = Off'; \
     echo 'log_errors = On'; \
     echo 'zlib.output_compression = On'; \
@@ -53,6 +54,10 @@ WORKDIR /var/www/html
 
 # Copy Moodle 5.1 application (including theme_nisda, plugins & CLI scripts)
 COPY moodle /var/www/html/moodle
+
+# Install Composer production dependencies for Moodle 5.1
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN cd /var/www/html/moodle && composer install --no-dev --classmap-authoritative --no-interaction --optimize-autoloader
 
 # Install dynamic Render + Neon PostgreSQL config.php
 COPY docker/moodle-config.php /var/www/html/moodle/config.php
