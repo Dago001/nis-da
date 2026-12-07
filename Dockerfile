@@ -27,10 +27,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && a2enmod rewrite headers deflate expires \
     && rm -rf /var/lib/apt/lists/*
 
-# PHP production & performance tuning for Moodle 5.1
+# PHP production & memory tuning for Moodle 5.1 on 512 MB Render containers
 RUN { \
     echo 'max_input_vars = 5000'; \
-    echo 'memory_limit = 512M'; \
+    echo 'memory_limit = 256M'; \
     echo 'upload_max_filesize = 32M'; \
     echo 'post_max_size = 32M'; \
     echo 'max_execution_time = 120'; \
@@ -41,14 +41,25 @@ RUN { \
     echo 'zlib.output_compression = On'; \
     echo 'zlib.output_compression_level = 6'; \
     echo 'opcache.enable = 1'; \
-    echo 'opcache.memory_consumption = 256'; \
-    echo 'opcache.interned_strings_buffer = 32'; \
-    echo 'opcache.max_accelerated_files = 20000'; \
-    echo 'opcache.validate_timestamps = 1'; \
-    echo 'opcache.revalidate_freq = 60'; \
-    echo 'realpath_cache_size = 4096K'; \
+    echo 'opcache.memory_consumption = 96'; \
+    echo 'opcache.interned_strings_buffer = 12'; \
+    echo 'opcache.max_accelerated_files = 10000'; \
+    echo 'opcache.validate_timestamps = 0'; \
+    echo 'realpath_cache_size = 2048K'; \
     echo 'realpath_cache_ttl = 600'; \
-} > /usr/local/etc/php/conf.d/nisda.ini
+} > /usr/local/etc/php/conf.d/nisda.ini \
+    && { \
+    echo '<IfModule mpm_prefork_module>'; \
+    echo '    StartServers             2'; \
+    echo '    MinSpareServers          1'; \
+    echo '    MaxSpareServers          3'; \
+    echo '    MaxRequestWorkers        6'; \
+    echo '    MaxConnectionsPerChild 300'; \
+    echo '</IfModule>'; \
+    echo 'KeepAlive On'; \
+    echo 'KeepAliveTimeout 2'; \
+    echo 'MaxKeepAliveRequests 50'; \
+} > /etc/apache2/mods-available/mpm_prefork.conf
 
 WORKDIR /var/www/html
 

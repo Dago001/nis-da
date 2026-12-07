@@ -33,3 +33,4 @@ Thumbs.db
 /moodledata
 /database/database.sqlite
 /*.sql
+/*.dump
