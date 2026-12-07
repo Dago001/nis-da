@@ -1597,6 +1597,507 @@ body.pagelayout-login {
     display: none !important;
 }
 
+// ============================================================================
+// NIS-DA Executive Course Catalog (/course/index.php)
+// ============================================================================
+.nisda-catalog-page {
+    background-color: #F4F7F4;
+    overflow-x: hidden;
+}
+
+.nisda-catalog-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.nisda-catalog-main {
+    flex: 1 0 auto;
+    padding-top: 64px;
+}
+
+.nisda-cat-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+}
+
+.nisda-cat-hero {
+    position: relative;
+    background: linear-gradient(135deg, #0D351E 0%, #17522B 55%, #1E6B33 100%);
+    color: #FFFFFF;
+    padding: 3rem 0 2.5rem;
+    overflow: hidden;
+}
+
+.nisda-cat-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--cat-hero-bg);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.nisda-cat-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 44, 24, 0.72) 0%, rgba(16, 62, 35, 0.88) 100%);
+    pointer-events: none;
+}
+
+.nisda-cat-hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.nisda-cat-hero-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+}
+
+.nisda-cat-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: #FFFFFF !important;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.nisda-cat-subtitle {
+    font-size: 1.02rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    max-width: 680px;
+    line-height: 1.55;
+}
+
+.nisda-cat-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.nisda-cat-admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 0.55rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.nisda-cat-admin-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.nisda-cat-admin-btn-primary {
+    background: #34D399;
+    border-color: #34D399;
+    color: #082716 !important;
+}
+
+.nisda-cat-admin-btn-primary:hover {
+    background: #28C289;
+    border-color: #28C289;
+    color: #082716 !important;
+}
+
+.nisda-cat-search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    border-radius: 0.85rem;
+    padding: 0.65rem 0.85rem;
+}
+
+.nisda-cat-search-field {
+    position: relative;
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.nisda-cat-search-icon {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #475569;
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.nisda-cat-search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 2.5rem 0 2.65rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #FFFFFF;
+    color: #0F172A;
+    font-size: 0.94rem;
+    font-weight: 500;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.nisda-cat-search-input:focus {
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.35);
+}
+
+.nisda-cat-search-clear {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #64748B;
+    cursor: pointer;
+    padding: 0.35rem;
+    line-height: 1;
+}
+
+.nisda-cat-search-clear:hover {
+    color: #0F172A;
+}
+
+.nisda-cat-stats-summary {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.38rem;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.88rem;
+    padding: 0 0.4rem;
+    white-space: nowrap;
+}
+
+.nisda-cat-stats-summary strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #6EE7B7;
+}
+
+.nisda-cat-body {
+    padding: 2rem 0 4rem;
+}
+
+.nisda-cat-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.85rem;
+}
+
+.nisda-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #D1DDD2;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    line-height: 1.2;
+}
+
+.nisda-cat-pill:hover {
+    border-color: #207027;
+    color: #103E23;
+    background: #EFF6F0;
+}
+
+.nisda-cat-pill.is-active {
+    background: #103E23;
+    border-color: #103E23;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(16, 62, 35, 0.18);
+}
+
+.nisda-cat-pill-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: #E8F1E9;
+    color: #103E23;
+}
+
+.nisda-cat-pill.is-active .nisda-cat-pill-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+}
+
+.nisda-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.nisda-cat-card {
+    background: #FFFFFF;
+    border: 1px solid #E2EAE3;
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.nisda-cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(16, 62, 35, 0.12);
+    border-color: #B8D4BC;
+}
+
+.nisda-cat-card-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #103E23;
+}
+
+.nisda-cat-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.nisda-cat-card:hover .nisda-cat-card-media img {
+    transform: scale(1.04);
+}
+
+.nisda-cat-code-tag {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 0.45rem;
+    background: rgba(16, 62, 35, 0.9);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(4px);
+}
+
+.nisda-cat-card-body {
+    padding: 1.25rem 1.3rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.nisda-cat-card-faculty {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #207027;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+}
+
+.nisda-cat-card-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+    color: #0F172A;
+}
+
+.nisda-cat-card-title a {
+    color: #0F172A !important;
+    text-decoration: none !important;
+}
+
+.nisda-cat-card-title a:hover {
+    color: #207027 !important;
+}
+
+.nisda-cat-card-summary {
+    font-size: 0.89rem;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0 0 1.25rem;
+    flex: 1 1 auto;
+}
+
+.nisda-cat-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid #EDF2EE;
+}
+
+.nisda-cat-card-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.nisda-cat-card-meta i {
+    color: #207027;
+}
+
+.nisda-cat-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 0.55rem;
+    background: #207027;
+    color: #FFFFFF !important;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    border: none;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
+}
+
+.nisda-cat-card-btn:hover {
+    background: #103E23;
+    color: #FFFFFF !important;
+}
+
+.nisda-cat-empty {
+    background: #FFFFFF;
+    border: 1px solid #E2EAE3;
+    border-radius: 1rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: #475569;
+}
+
+.nisda-cat-empty i {
+    font-size: 2rem;
+    color: #207027;
+    margin-bottom: 0.75rem;
+}
+
+.nisda-cat-empty h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 0.4rem;
+}
+
+.nisda-cat-footer {
+    background: #0D351E;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 1.5rem 0;
+    margin-top: auto;
+}
+
+.nisda-cat-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nisda-cat-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nisda-cat-footer-brand img {
+    height: 36px;
+    width: auto;
+}
+
+.nisda-cat-footer-brand strong {
+    display: block;
+    color: #FFFFFF;
+    font-size: 0.94rem;
+    font-weight: 800;
+}
+
+.nisda-cat-footer-brand span {
+    display: block;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.nisda-cat-footer-copy {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 1024px) {
+    .nisda-cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .nisda-cat-container {
+        padding: 0 1rem;
+    }
+
+    .nisda-cat-hero {
+        padding: 2rem 0 1.75rem;
+    }
+
+    .nisda-cat-grid {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+    }
+
+    .nisda-cat-stats-summary {
+        white-space: normal;
+        font-size: 0.82rem;
+    }
+
+    .nisda-cat-card-footer {
+        flex-wrap: wrap;
+    }
+}
+
 // Signup Page Polish (Full-width inputs, selects, centered heading, clean spacing)
 .pagelayout-login .mform {
     width: 100%;
@@ -1834,6 +2335,16 @@ body.pagelayout-login {
 
     .navbar .nisda-navbar-brand {
         margin-left: 0.45rem !important;
+    }
+
+    // Crisp white hamburger icon on dark green mobile navbar
+    .navbar .navbar-toggler {
+        color: #FFFFFF !important;
+        border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+
+    .navbar .navbar-toggler .navbar-toggler-icon {
+        filter: brightness(0) invert(1) !important;
     }
 }
 

@@ -35,4 +35,9 @@ $THEME->layouts = [
         'regions' => [],
         'options' => ['langmenu' => true],
     ],
+    'coursecategory' => [
+        'file' => 'coursecategory.php',
+        'regions' => ['side-pre'],
+        'defaultregion' => 'side-pre',
+    ],
 ];

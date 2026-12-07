@@ -1,0 +1,265 @@
+{{!
+    NIS Digital Academy (NIS-DA) — Executive Course Catalog Template.
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper" class="nisda-catalog-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    {{> theme_boost/navbar }}
+    {{> theme_boost/primary-drawer-mobile }}
+
+    <span id="maincontent" tabindex="-1"></span>
+
+    <main id="nisda-catalog-main" class="nisda-catalog-main">
+
+        {{! Executive Dark Green Catalog Banner }}
+        <section class="nisda-cat-hero" style="--cat-hero-bg: url('{{{ heroimgurl }}}');">
+            <div class="nisda-cat-hero-overlay"></div>
+            <div class="nisda-cat-container nisda-cat-hero-inner">
+                <div class="nisda-cat-hero-top">
+                    <div class="nisda-cat-hero-text">
+                        <h1 class="nisda-cat-title" id="nisda-cat-heading">{{ activecatname }}</h1>
+                        <p class="nisda-cat-subtitle" id="nisda-cat-subtitle">
+                            {{ activecatsubtitle }}
+                        </p>
+                    </div>
+                    {{#canmanage}}
+                    <div class="nisda-cat-admin-actions">
+                        <a href="{{{ manageurl }}}" class="nisda-cat-admin-btn">
+                            <i class="fa fa-sliders" aria-hidden="true"></i>
+                            <span>Manage Courses</span>
+                        </a>
+                        <a href="{{{ addcourseurl }}}" class="nisda-cat-admin-btn nisda-cat-admin-btn-primary">
+                            <i class="fa fa-plus" aria-hidden="true"></i>
+                            <span>New Course</span>
+                        </a>
+                    </div>
+                    {{/canmanage}}
+                </div>
+
+                {{! Integrated Live Search Bar }}
+                <div class="nisda-cat-search-bar">
+                    <div class="nisda-cat-search-field">
+                        <i class="fa fa-search nisda-cat-search-icon" aria-hidden="true"></i>
+                        <input
+                            type="search"
+                            id="nisda-catalog-search"
+                            class="nisda-cat-search-input"
+                            placeholder="Search by course title, code (e.g. NIS-CRS-001), or topic..."
+                            value="{{ searchquery }}"
+                            aria-label="Search courses"
+                        >
+                        <button type="button" id="nisda-catalog-clear" class="nisda-cat-search-clear" aria-label="Clear search" hidden>
+                            <i class="fa fa-times" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="nisda-cat-stats-summary" aria-live="polite">
+                        <strong id="nisda-visible-count">{{ totalcourses }}</strong>
+                        <span>of {{ totalcourses }} courses across {{ categorycount }} faculties</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{! Category Filter Bar + 3-Column Course Card Grid }}
+        <section class="nisda-cat-body">
+            <div class="nisda-cat-container">
+
+                {{! Category Filter Pills }}
+                <div class="nisda-cat-filters" role="tablist" aria-label="Filter courses by faculty">
+                    <button
+                        type="button"
+                        class="nisda-cat-pill {{#allactive}}is-active{{/allactive}}"
+                        data-catid="0"
+                        data-title="Course Catalog"
+                        data-subtitle="{{ defaultsubtitle }}"
+                        role="tab"
+                        aria-selected="{{#allactive}}true{{/allactive}}{{^allactive}}false{{/allactive}}"
+                    >
+                        All Courses <span class="nisda-cat-pill-count">{{ totalcourses }}</span>
+                    </button>
+                    {{#categories}}
+                    <button
+                        type="button"
+                        class="nisda-cat-pill {{#active}}is-active{{/active}}"
+                        data-catid="{{ id }}"
+                        data-title="{{ name }}"
+                        data-subtitle="{{ description }}"
+                        role="tab"
+                        aria-selected="{{#active}}true{{/active}}{{^active}}false{{/active}}"
+                    >
+                        {{ name }} <span class="nisda-cat-pill-count">{{ count }}</span>
+                    </button>
+                    {{/categories}}
+                </div>
+
+                {{! Course Grid }}
+                {{#hascourses}}
+                <div class="nisda-cat-grid" id="nisda-catalog-grid">
+                    {{#coursecards}}
+                    <article
+                        class="nisda-cat-card"
+                        data-catid="{{ catid }}"
+                        data-search="{{ shortname }} {{ fullname }} {{ category }} {{ summary }}"
+                        {{#hidden}}style="display:none;"{{/hidden}}
+                    >
+                        <a href="{{{ url }}}" class="nisda-cat-card-media" tabindex="-1" aria-hidden="true">
+                            <img src="{{{ coverurl }}}" alt="{{ fullname }}" loading="lazy">
+                            <span class="nisda-cat-code-tag">{{ shortname }}</span>
+                        </a>
+                        <div class="nisda-cat-card-body">
+                            <div class="nisda-cat-card-faculty">{{ category }}</div>
+                            <h2 class="nisda-cat-card-title">
+                                <a href="{{{ url }}}">{{ fullname }}</a>
+                            </h2>
+                            <p class="nisda-cat-card-summary">{{ summary }}</p>
+                            <div class="nisda-cat-card-footer">
+                                <span class="nisda-cat-card-meta">
+                                    <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                                    4 Modules &bull; Accredited
+                                </span>
+                                <a href="{{{ url }}}" class="nisda-cat-card-btn">
+                                    Open Course <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    {{/coursecards}}
+                </div>
+
+                {{! Empty Filter State }}
+                <div class="nisda-cat-empty" id="nisda-catalog-empty" hidden>
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    <h3>No matching courses found</h3>
+                    <p>Try adjusting your search keywords or selecting another faculty category.</p>
+                    <button type="button" id="nisda-catalog-reset" class="nisda-cat-card-btn">Show All Courses</button>
+                </div>
+                {{/hascourses}}
+
+                {{^hascourses}}
+                <div class="nisda-cat-empty">
+                    <i class="fa fa-book" aria-hidden="true"></i>
+                    <h3>No courses available yet</h3>
+                    <p>Training programmes published by the Nigeria Immigration Service Digital Academy will appear here.</p>
+                </div>
+                {{/hascourses}}
+
+            </div>
+        </section>
+
+        {{! Keep Moodle core main_content rendered off-screen only if needed for Moodle contract }}
+        <div class="d-none" aria-hidden="true">{{{ moodlemaincontent }}}</div>
+
+    </main>
+
+    {{! Clean Compact Institutional Footer }}
+    <footer class="nisda-cat-footer">
+        <div class="nisda-cat-container nisda-cat-footer-inner">
+            <div class="nisda-cat-footer-brand">
+                <img src="{{{ logourl }}}" alt="Nigeria Immigration Service Crest">
+                <div>
+                    <strong>NIS Digital Academy (NIS-DA)</strong>
+                    <span>Nigeria Immigration Service &bull; Official Enterprise Learning Portal</span>
+                </div>
+            </div>
+            <div class="nisda-cat-footer-copy">
+                &copy; {{ currentyear }} Nigeria Immigration Service. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    {{{ output.standard_end_of_body_html }}}
+</div>
+
+<script>
+(function() {
+    var searchInput = document.getElementById('nisda-catalog-search');
+    var clearBtn = document.getElementById('nisda-catalog-clear');
+    var resetBtn = document.getElementById('nisda-catalog-reset');
+    var countEl = document.getElementById('nisda-visible-count');
+    var emptyEl = document.getElementById('nisda-catalog-empty');
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.nisda-cat-pill'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.nisda-cat-card'));
+    var activeCat = '{{ selectedcatid }}' || '0';
+
+    function applyFilters() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        if (clearBtn) {
+            clearBtn.hidden = (q.length === 0);
+        }
+        var visible = 0;
+        cards.forEach(function(card) {
+            var cardCat = card.getAttribute('data-catid');
+            var haystack = (card.getAttribute('data-search') || '').toLowerCase();
+            var matchCat = (activeCat === '0' || cardCat === activeCat);
+            var matchSearch = (!q || haystack.indexOf(q) !== -1);
+            if (matchCat && matchSearch) {
+                card.style.display = '';
+                visible++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        if (countEl) {
+            countEl.textContent = String(visible);
+        }
+        if (emptyEl) {
+            emptyEl.hidden = (visible > 0);
+        }
+    }
+
+    pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+            activeCat = pill.getAttribute('data-catid') || '0';
+            var h = document.getElementById('nisda-cat-heading');
+            var s = document.getElementById('nisda-cat-subtitle');
+            if (h && pill.getAttribute('data-title')) {
+                h.textContent = pill.getAttribute('data-title');
+            }
+            if (s && pill.getAttribute('data-subtitle')) {
+                s.textContent = pill.getAttribute('data-subtitle');
+            }
+            pills.forEach(function(p) {
+                var isMatch = (p === pill);
+                p.classList.toggle('is-active', isMatch);
+                p.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            });
+            applyFilters();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+    }
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            searchInput.focus();
+            applyFilters();
+        });
+    }
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            activeCat = '0';
+            pills.forEach(function(p) {
+                var isAll = (p.getAttribute('data-catid') === '0');
+                p.classList.toggle('is-active', isAll);
+                p.setAttribute('aria-selected', isAll ? 'true' : 'false');
+            });
+            applyFilters();
+        });
+    }
+
+    applyFilters();
+})();
+</script>
+</body>
+</html>
