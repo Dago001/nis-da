@@ -1591,6 +1591,12 @@ body.pagelayout-login {
     background: rgba(32, 112, 39, 0.08) !important;
 }
 
+// Hide Guest Access section on NIS-DA Login (enterprise officer portal only)
+.pagelayout-login .login-guest,
+.pagelayout-login #guestlogin {
+    display: none !important;
+}
+
 // Signup Page Polish (Full-width inputs, selects, centered heading, clean spacing)
 .pagelayout-login .mform {
     width: 100%;
