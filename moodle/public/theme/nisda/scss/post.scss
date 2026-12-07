@@ -17,6 +17,7 @@
 }
 
 html {
+    font-size: 15px;
     scroll-behavior: smooth;
 }
 
@@ -94,7 +95,7 @@ body {
     background-color: #FFFFFF !important;
     border-color: #207027 !important;
     color: #103E23 !important;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .btn-outline-secondary:hover,
@@ -145,14 +146,14 @@ body {
 
 .nisda-brand-title {
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 600;
     color: #FFFFFF;
 }
 
 .nisda-brand-sub {
     font-size: 0.68rem;
     color: #A7F3D0;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
@@ -160,7 +161,7 @@ body {
 .btn-primary {
     background-color: var(--nd-primary) !important;
     border-color: var(--nd-primary) !important;
-    font-weight: 600;
+    font-weight: 500;
     border-radius: 0.65rem;
 }
 
@@ -226,14 +227,14 @@ body {
 
 .nd-brand-text strong {
     font-size: 1.1rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--nd-dark);
     letter-spacing: -0.01em;
 }
 
 .nd-brand-text small {
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.1em;
     color: #64748B;
     text-transform: uppercase;
@@ -249,7 +250,7 @@ body {
     color: #334155;
     text-decoration: none;
     font-size: 0.94rem;
-    font-weight: 600;
+    font-weight: 500;
     transition: color 0.18s ease;
     white-space: nowrap;
 }
@@ -278,7 +279,7 @@ body {
     padding: 0.6rem 1.25rem;
     border-radius: 0.6rem;
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none !important;
     transition: all 0.2s ease;
     cursor: pointer;
@@ -453,7 +454,7 @@ body {
     background-color: var(--nd-accent-solid);
     color: #FFFFFF;
     font-size: 0.76rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     padding: 0.45rem 1.15rem;
@@ -464,7 +465,7 @@ body {
 
 .nd-hero-title {
     font-size: 4.1rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
     color: #FFFFFF;
@@ -498,7 +499,7 @@ body {
     gap: 0.5rem;
     background: #FFFFFF;
     color: var(--nd-dark) !important;
-    font-weight: 800;
+    font-weight: 600;
     font-size: 1rem;
     padding: 0.95rem 2rem;
     border-radius: 0.75rem;
@@ -520,7 +521,7 @@ body {
     backdrop-filter: blur(10px);
     border: 2px solid rgba(255, 255, 255, 0.42);
     color: #FFFFFF !important;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 1rem;
     padding: 0.95rem 2rem;
     border-radius: 0.75rem;
@@ -555,7 +556,7 @@ body {
     padding: 0.25rem 0.65rem;
     border-radius: 9999px;
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.18s ease;
 }
@@ -590,7 +591,7 @@ body {
 .nd-slide-meta {
     font-size: 0.78rem;
     color: rgba(255, 255, 255, 0.85);
-    font-weight: 600;
+    font-weight: 500;
     margin-left: 0.25rem;
 }
 
@@ -645,7 +646,7 @@ body {
 .nd-pill {
     display: inline-block;
     font-size: 0.74rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     padding: 0.4rem 1rem;
@@ -667,7 +668,7 @@ body {
 
 .nd-h2 {
     font-size: 2.85rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.18;
     letter-spacing: -0.02em;
     color: var(--nd-ink);
@@ -710,7 +711,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.96rem;
     color: #334155;
 }
@@ -751,7 +752,7 @@ body {
 
 .nd-stat-num {
     font-size: 3rem;
-    font-weight: 900;
+    font-weight: 700;
     color: var(--nd-primary);
     line-height: 1.05;
     margin-bottom: 0.4rem;
@@ -759,7 +760,7 @@ body {
 
 .nd-stat-label {
     font-size: 0.84rem;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--nd-ink);
@@ -793,7 +794,7 @@ body {
     background: var(--nd-primary);
     color: #FFFFFF;
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.08em;
     padding: 0.3rem 0.75rem;
     border-radius: 9999px;
@@ -806,7 +807,7 @@ body {
 
 .nd-update-link {
     color: var(--nd-primary);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -851,7 +852,7 @@ body {
 
 .nd-feature-card h3 {
     font-size: 1.22rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #FFFFFF;
     margin: 0 0 0.6rem;
 }
@@ -893,7 +894,7 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    font-weight: 900;
+    font-weight: 700;
     box-shadow: 0 8px 20px rgba(16, 62, 35, 0.14);
 }
 
@@ -915,7 +916,7 @@ body {
 
 .nd-step-watermark {
     font-size: 3.5rem;
-    font-weight: 900;
+    font-weight: 700;
     color: #F1F5F9;
     line-height: 1;
     user-select: none;
@@ -923,7 +924,7 @@ body {
 
 .nd-step-card h3 {
     font-size: 1.3rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--nd-ink);
     margin: 0 0 0.55rem;
 }
@@ -951,7 +952,7 @@ body {
     border: 1px solid #E2E8F0;
     border-radius: 1rem;
     padding: 0.75rem 0.75rem 0.75rem 1.5rem;
-    font-weight: 600;
+    font-weight: 500;
     color: #334155;
 }
 
@@ -1008,7 +1009,7 @@ body {
     background: rgba(16, 62, 35, 0.9);
     color: #FFFFFF;
     font-size: 0.68rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 0.3rem 0.7rem;
@@ -1026,7 +1027,7 @@ body {
     display: inline-block;
     font-family: monospace;
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--nd-primary);
     background: #ECFDF5;
     padding: 0.2rem 0.55rem;
@@ -1037,7 +1038,7 @@ body {
 
 .nd-course-body h3 {
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--nd-ink);
     line-height: 1.35;
     margin: 0 0 0.6rem;
@@ -1061,12 +1062,12 @@ body {
 
 .nd-course-meta {
     color: #64748B;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .nd-course-cta {
     color: var(--nd-primary);
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .nd-center-action {
@@ -1116,7 +1117,7 @@ body {
     background: #ECFDF5;
     color: var(--nd-primary);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     padding: 0.25rem 0.7rem;
     border-radius: 9999px;
 }
@@ -1138,7 +1139,7 @@ body {
 
 .nd-empty-card h3 {
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--nd-ink);
     margin: 0 0 0.35rem;
 }
@@ -1184,7 +1185,7 @@ body {
     gap: 1rem;
     text-align: left;
     font-size: 1.02rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--nd-ink);
     cursor: pointer;
 }
@@ -1192,7 +1193,7 @@ body {
 .nd-faq-plus {
     color: var(--nd-primary);
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
 }
 
@@ -1232,7 +1233,7 @@ body {
 
 .nd-contact-card h3 {
     font-size: 1.3rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--nd-ink);
     margin: 0 0 0.6rem;
 }
@@ -1256,7 +1257,7 @@ body {
 
 .nd-contact-card a {
     color: var(--nd-primary);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -1293,7 +1294,7 @@ body {
     border-radius: 9999px;
     padding: 0.4rem 1rem;
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: #FFFFFF;
 }
@@ -1313,7 +1314,7 @@ body {
 
 .nd-cta-title {
     font-size: 3.35rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.025em;
     color: #FFFFFF;
@@ -1366,7 +1367,7 @@ body {
 
 .nd-footer-col h4 {
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 600;
     color: #FFFFFF;
     margin: 0 0 0.5rem;
 }
@@ -1450,7 +1451,7 @@ body.pagelayout-login {
     padding: 0.35rem 0.9rem;
     border-radius: 9999px;
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     width: fit-content;
@@ -1464,7 +1465,7 @@ body.pagelayout-login {
 
 .nisda-login-showcase h1 {
     font-size: 2rem;
-    font-weight: 900;
+    font-weight: 700;
     color: #FFFFFF;
     margin-bottom: 0.75rem;
 }
@@ -1666,7 +1667,7 @@ body.pagelayout-login {
 
 .nisda-cat-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 800;
+    font-weight: 600;
     color: #FFFFFF !important;
     margin: 0 0 0.5rem;
     letter-spacing: -0.02em;
@@ -1695,7 +1696,7 @@ body.pagelayout-login {
     padding: 0.55rem 1.05rem;
     border-radius: 0.55rem;
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none !important;
     color: #FFFFFF !important;
     background: rgba(255, 255, 255, 0.14);
@@ -1796,7 +1797,7 @@ body.pagelayout-login {
 
 .nisda-cat-stats-summary strong {
     font-size: 1.05rem;
-    font-weight: 800;
+    font-weight: 600;
     color: #6EE7B7;
 }
 
@@ -1822,7 +1823,7 @@ body.pagelayout-login {
     background: #FFFFFF;
     color: #1E293B;
     font-size: 0.86rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     transition: all 0.18s ease;
     line-height: 1.2;
@@ -1850,7 +1851,7 @@ body.pagelayout-login {
     padding: 0 0.35rem;
     border-radius: 999px;
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: 600;
     background: #E8F1E9;
     color: #103E23;
 }
@@ -1912,7 +1913,7 @@ body.pagelayout-login {
     background: rgba(16, 62, 35, 0.9);
     color: #FFFFFF;
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.04em;
     backdrop-filter: blur(4px);
 }
@@ -1926,7 +1927,7 @@ body.pagelayout-login {
 
 .nisda-cat-card-faculty {
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #207027;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -1935,7 +1936,7 @@ body.pagelayout-login {
 
 .nisda-cat-card-title {
     font-size: 1.08rem;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.35;
     margin: 0 0 0.6rem;
     color: #0F172A;
@@ -1972,7 +1973,7 @@ body.pagelayout-login {
     align-items: center;
     gap: 0.4rem;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     color: #64748B;
 }
 
@@ -1989,7 +1990,7 @@ body.pagelayout-login {
     background: #207027;
     color: #FFFFFF !important;
     font-size: 0.84rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none !important;
     border: none;
     cursor: pointer;
@@ -2019,7 +2020,7 @@ body.pagelayout-login {
 
 .nisda-cat-empty h3 {
     font-size: 1.2rem;
-    font-weight: 800;
+    font-weight: 600;
     color: #0F172A;
     margin-bottom: 0.4rem;
 }
@@ -2054,7 +2055,7 @@ body.pagelayout-login {
     display: block;
     color: #FFFFFF;
     font-size: 0.94rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .nisda-cat-footer-brand span {
@@ -2117,7 +2118,7 @@ body.pagelayout-login {
 }
 
 .pagelayout-login .mform .col-form-label {
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.88rem;
     color: #1E293B;
     padding-bottom: 0.3rem;
@@ -2165,12 +2166,12 @@ body.pagelayout-login {
 .pagelayout-login .mform #id_submitbutton {
     flex: 1;
     min-height: 46px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .pagelayout-login .mform #id_cancel {
     min-height: 46px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .pagelayout-login .fdescription.required {
@@ -2361,4 +2362,14 @@ body.pagelayout-login {
     .nd-pulse-dot {
         animation: none !important;
     }
+}
+
+// Global Typography Refinement: 1 step lighter & cleaner headings/legends across Moodle
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, legend, .mform legend, .fheader {
+    font-weight: 600 !important;
+}
+.pagelayout-login .mform legend,
+.pagelayout-login .mform .ftoggler h3 {
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
 }
