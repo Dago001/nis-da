@@ -31,6 +31,7 @@ $settings = [
     'allowframembedding' => 0,        // Anti-clickjacking (X-Frame-Options)
 
     // 4. Privacy, Enumeration & Information Disclosure Prevention
+    'guestloginbutton'           => 0, // Hide guest access button on enterprise login page
     'forceloginforprofiles'      => 1, // Block unauthenticated scraping of officer profiles
     'forceloginforprofileimage'  => 1, // Block unauthenticated access to officer photos
     'protectusernames'           => 1, // Prevent Service Number enumeration on password reset

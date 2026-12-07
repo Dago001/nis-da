@@ -21,6 +21,13 @@ if ($databaseurl) {
     $dbpass = getenv('DB_PASS') ?: '';
 }
 
+// Moodle uses session-level PostgreSQL features (prepared statements, temp tables, advisory locks).
+// Neon's "-pooler" endpoint uses PgBouncer transaction pooling, which causes "Error reading from database".
+// Automatically rewrite Neon "-pooler" hosts to the direct Neon endpoint.
+if (strpos($dbhost, '-pooler.') !== false && stripos($dbhost, '.neon.tech') !== false) {
+    $dbhost = str_replace('-pooler.', '.', $dbhost);
+}
+
 // Require TLS when connecting to Neon Serverless PostgreSQL
 if (getenv('PGSSLMODE') === false && $dbhost !== 'localhost' && $dbhost !== '127.0.0.1') {
     putenv('PGSSLMODE=require');
